@@ -4,7 +4,6 @@
 
 [![Python version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
-[![Tests](https://img.shields.io/badge/tests-194%20passed-brightgreen.svg)](https://github.com/um-bruch/verordnungsampel/actions)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#)
 [![Interfaces](https://img.shields.io/badge/UI-CLI%20%7C%20PySide6%20%7C%20PWA-informational.svg)](#gui-pyside6-tray-mode)
 
@@ -59,10 +58,10 @@ The project compares **ICD-10-GM codes** and **ATC codes** against known public 
 
 - **47%** of German general practitioners change their prescribing behavior because of recoupment anxiety (Ribbat et al. 2023, n ≈ 800).
 - **75%** of practices would *not* recommend their current practice-management system, or PVS (Zi Study 2024, 10,245 ratings).
-- Three critical functional gaps in all commercial PVS products:
+- Three functions we did not find in the practice systems we looked at (April 2026):
   1. Structured rationale capture at the time of prescribing.
   2. Nationwide detection of practice-specific exceptions.
-  3. A tamper-proof compliance log with evidentiary value before social courts.
+  3. A log with a checksum chain that reveals later changes to entries.
 
 ## Features
 
@@ -71,12 +70,12 @@ The project description reports all five MVP functions as implemented:
 | # | Feature | Status |
 |---|---|---|
 | 1 | Real-time plausibility check against AM-RL III/V/VI and PRISCUS 2.0 | ✅ |
-| 2 | Structured rationale capture as a Hierarchical State Machine (compliant with BSG case law) | ✅ |
+| 2 | Structured rationale capture as a Hierarchical State Machine (modelled on BSG case law) | ✅ |
 | 3 | Container-sensitive prior-clarification workflow (mandatory / forbidden / opinion request) | ✅ |
 | 4 | Practice-specific exception detection and quarterly reminder | ✅ |
-| 5 | Tamper-proof compliance log (hash chain) | ✅ |
+| 5 | Compliance log with checksum chain (later changes become visible) | ✅ |
 
-Test suite: **194 / 194 passed**.
+The log is not a qualified electronic signature, and no court has assessed its evidentiary value. Checking the result and documenting the decision remain the physician's responsibility.
 
 The `coverage --cases cases.json` command calculates C(S) as explained cases divided by all cases in pseudonymized ICD / ATC case lists.
 

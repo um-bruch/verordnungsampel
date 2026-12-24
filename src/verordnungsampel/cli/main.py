@@ -969,7 +969,7 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "Softwareentwurf zur Anzeige bekannter Regress-Risikoindikatoren. "
             "Pruefe ICD+ATC-Kombinationen gegen oeffentliche Regelwerke und "
-            "fuehre einen manipulationssicheren Compliance-Log."
+            "fuehre einen Compliance-Log mit Pruefsummenkette."
         ),
     )
     parser.add_argument(

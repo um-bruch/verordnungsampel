@@ -1,4 +1,4 @@
-"""Manipulationssicherer Compliance-Log mit kryptografischer Hash-Chain.
+"""Compliance-Log mit kryptografischer Hash-Chain.
 
 Idee:
     Jeder Log-Eintrag enthaelt ``prev_hash`` (SHA-256 des vorherigen Eintrags)
@@ -7,10 +7,11 @@ Idee:
     und kann durch :meth:`ComplianceLog.verify_chain` jederzeit nachgewiesen
     werden.
 
-Nicht geheim, nur unverfaelschbar:
-    Das Ziel ist Beweiskraft vor Sozialgericht (BSG B 6 KA 26/13: nachgereichte
+Nicht geheim, aber pruefbar:
+    Das Ziel ist zeitnahe Dokumentation (BSG B 6 KA 26/13: nachgereichte
     Doku reicht NICHT). Es geht NICHT um Verschluesselung — die Eintraege
-    sollen offen lesbar sein, aber nicht nachtraeglich aenderbar.
+    sollen offen lesbar sein, und spaetere Aenderungen sollen auffallen.
+    Keine qualifizierte Signatur, kein gerichtlich gepruefter Beweiswert.
 
 Persistierung:
     SQLite-Tabelle ``compliance_log`` in einer separaten DB-Datei
