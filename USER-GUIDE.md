@@ -28,13 +28,13 @@
 
 ## 1. Überblick
 
-Die **VerordnungsAmpel** ist ein Open-Source-**Informationswerk**, das niedergelassene Vertragsärztinnen und Vertragsärzte im Moment der Verordnung gegen öffentliche Regelwerke abgleicht: **AM-RL Anlagen III / V / VI**, **PRISCUS 2.0** und eine Liste bundesweiter **Praxisbesonderheiten**. Sie schlägt nach, ob eine Kombination aus **ICD-10-GM-Code** und **ATC-Code** regressanfällig ist, und dokumentiert die Entscheidung in einem manipulationssicheren Compliance-Log.
+Die **VerordnungsAmpel** ist ein Open-Source-**Informationswerk**, das niedergelassene Vertragsärztinnen und Vertragsärzte im Moment der Verordnung gegen öffentliche Regelwerke abgleicht: **AM-RL Anlagen III / V / VI**, **PRISCUS 2.0** und eine Liste bundesweiter **Praxisbesonderheiten**. Sie schlägt nach, ob eine Kombination aus **ICD-10-GM-Code** und **ATC-Code** regressanfällig ist, und dokumentiert die Entscheidung in einem Compliance-Log mit Prüfsummenkette.
 
 ### Was sie IST
 
 - **Nachschlagewerk** für öffentliche Verordnungsregelwerke (AM-RL, PRISCUS, BMV-Ä, BSG-Rechtsprechung)
 - **Dokumentationshilfe**, die eine strukturierte Begründung im Moment der Verordnung festhält
-- **Compliance-Log** mit kryptografischer Hash-Chain für Beweiszwecke vor dem Sozialgericht
+- **Compliance-Log** mit kryptografischer Hash-Chain, die nachträgliche Änderungen sichtbar macht
 - **Companion-Tool**, das neben dem Praxisverwaltungssystem (PVS) läuft
 
 ### Was sie NICHT ist
@@ -323,7 +323,7 @@ Quartalsformat: `YYYY-Qn` (z.B. `2026-Q2` = 1. April bis 30. Juni 2026).
 
 **Wozu?** Jede Verordnungsprüfung wird als Eintrag in einen Append-only-Log geschrieben. Jeder Eintrag enthält den SHA-256-Hash des vorherigen Eintrags (`prev_hash`) und seinen eigenen Hash über eine deterministisch serialisierte JSON-Darstellung. Eine nachträgliche Änderung irgendeines Eintrags bricht die Kette und kann jederzeit über `verify` nachgewiesen werden.
 
-**Rechtsgrundlage:** § 371a ZPO (Beweiskraft elektronischer Dokumente). Das Tool bietet **keine qualifizierte elektronische Signatur**, aber es dokumentiert **Unverfälschbarkeit**: Eine Manipulation des Logs ist feststellbar. Damit entsteht eine Indizienkette, die im Sozialgerichtsverfahren gewürdigt werden kann.
+**Grenzen:** Das Tool bietet **keine qualifizierte elektronische Signatur**; die besondere Beweiskraft nach § 371a ZPO gilt deshalb nicht. Die Prüfsummenkette macht Änderungen an einzelnen Einträgen sichtbar. Wer die ganze Datei ersetzt, kann eine neue, in sich stimmige Kette erzeugen. Ob und wie ein Gericht das Protokoll würdigt, ist offen.
 
 **Was versiegelt wird:**
 
@@ -655,7 +655,7 @@ Ja. Python 3.10+ genügt. Die CLI funktioniert auf allen drei Plattformen. Die G
 | **§ 31 Abs. 6 SGB V** | Cannabis als Medizin — Genehmigungspflicht bei Erstverordnung. |
 | **§ 106 SGB V** | Rechtsgrundlage der Wirtschaftlichkeitsprüfung. |
 | **§ 106b SGB V** | Rechtsgrundlage der Arzneimittel-Richtgrößenprüfung, inkl. Praxisbesonderheiten. |
-| **§ 371a ZPO** | Beweiskraft elektronischer Dokumente im Zivil- und Sozialgerichtsverfahren. |
+| **§ 371a ZPO** | Beweiskraft elektronischer Dokumente mit qualifizierter Signatur (trifft auf das Compliance-Log nicht zu). |
 | **Container-Marker** | Interner Hinweis aus der Regelwerks-Logik, der den Vorab-Workflow auslöst (`pflicht_vorab`, `verboten_vorab`, `stellungnahme`, `off_label`). |
 | **DSGVO** | Datenschutz-Grundverordnung (Verordnung (EU) 2016/679). |
 | **G-BA** | Gemeinsamer Bundesausschuss. Gibt die AM-RL heraus. |

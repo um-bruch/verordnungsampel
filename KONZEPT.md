@@ -34,10 +34,10 @@ Aus der Recherche im April 2026 (siehe Um:bruch / Regress-Melder):
 - **Marktversager:** CompuGroup Medical (TURBOMED, MEDISTAR, ALBIS) und medatixx (x.isynet) dominieren mit ca. 78% Marktanteil
 - **Keine Listenpreise** veröffentlicht
 - **Gesamtbelastung Hausarztpraxis:** 130-600 EUR/Monat netto durch PVS, bei Vollausstattung über 10.000 EUR/Jahr
-- **Drei kritische Funktionslücken** in allen kommerziellen PVS:
+- **Drei Funktionen**, die wir in den gesichteten Praxissystemen nicht gefunden haben (April 2026):
   1. Strukturierte Begründungspflicht im Moment der Verordnung
   2. Bundesweite Praxisbesonderheiten-Erkennung
-  3. Manipulationssicherer Compliance-Log mit Beweiskraft vor Sozialgericht
+  3. Protokoll mit Prüfsummenkette, in dem nachträgliche Änderungen auffallen
 
 ### Die juristische Lage
 
@@ -99,12 +99,12 @@ Das Tool unterscheidet sauber zwischen:
 
 CLI: `check`/`justify` zeigen PB-Hinweise automatisch an und versiegeln sie als `extra.praxisbesonderheiten` im Compliance-Log. Neuer Subcommand `remind --quartal 2026-Q2` erzeugt den Quartalsreport.
 
-### 5. Manipulationssicherer Compliance-Log
+### 5. Compliance-Log mit Prüfsummenkette
 
 - Alle Verordnungen mit Zeitstempel
 - Erzeugte Begründung
 - Abgelaufene Warnungen
-- **Beweiskraft im Sozialgerichtsverfahren** (kryptographisch versiegelt, nicht nachträglich änderbar)
+- Prüfsummenkette: nachträgliche Änderungen an einzelnen Einträgen fallen auf (kein gerichtlich geprüfter Beweiswert)
 
 ---
 

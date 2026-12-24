@@ -4,7 +4,6 @@
 
 [![Python-Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![Lizenz: GPL v3](https://img.shields.io/badge/Lizenz-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
-[![Tests](https://img.shields.io/badge/tests-194%20passed-brightgreen.svg)](https://github.com/um-bruch/verordnungsampel/actions)
 [![Plattform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#)
 [![Oberflächen](https://img.shields.io/badge/UI-CLI%20%7C%20PySide6%20%7C%20PWA-informational.svg)](#gui-pyside6-tray-modus)
 
@@ -59,10 +58,10 @@ Das Projekt gleicht die Kombination aus **ICD-10-GM-Code** und **ATC-Code** mit 
 
 - **47 %** der deutschen Hausärzte ändern ihr Verordnungsverhalten aus Regressangst (Ribbat et al. 2023, n ≈ 800).
 - **75 %** der Praxen würden ihr aktuelles PVS *nicht* weiterempfehlen (Zi-Studie 2024, 10 245 Bewertungen).
-- Drei kritische Funktionslücken in allen kommerziellen PVS:
+- Drei Funktionen, die wir in den gesichteten Praxissystemen nicht gefunden haben (April 2026):
   1. Strukturierte Begründungspflicht im Moment der Verordnung.
   2. Bundesweite Erkennung von Praxisbesonderheiten.
-  3. Manipulationssicherer Compliance-Log mit Beweiskraft vor dem Sozialgericht.
+  3. Protokoll mit Prüfsummenkette, in dem nachträgliche Änderungen auffallen.
 
 ## Funktionen
 
@@ -71,12 +70,12 @@ Laut Projektbeschreibung sind alle fünf MVP-Funktionen umgesetzt:
 | # | Funktion | Status |
 |---|---|---|
 | 1 | Echtzeit-Plausibilitätsprüfung gegen AM-RL III/V/VI und PRISCUS 2.0 | ✅ |
-| 2 | Strukturierte Begründungspflicht als Hierarchical State Machine (BSG-konform) | ✅ |
+| 2 | Strukturierte Begründungspflicht als Hierarchical State Machine (an der BSG-Rechtsprechung orientiert) | ✅ |
 | 3 | Vorab-Klärungs-Workflow, container-sensitiv (Pflicht / Verboten / Stellungnahme) | ✅ |
 | 4 | Praxisbesonderheiten-Erkennung und Quartalsreminder | ✅ |
-| 5 | Manipulationssicherer Compliance-Log (Hash-Chain) | ✅ |
+| 5 | Compliance-Log mit Prüfsummenkette (nachträgliche Änderungen fallen auf) | ✅ |
 
-Test-Suite: **194 / 194 bestanden**.
+Das Protokoll ist keine qualifizierte elektronische Signatur, und kein Gericht hat seinen Beweiswert geprüft. Die Prüfung des Ergebnisses und die Dokumentation der Entscheidung bleiben Aufgabe der Ärztin oder des Arztes.
 
 Der Befehl `coverage --cases cases.json` berechnet C(S) als Anteil erklärter Fälle an allen Fällen in pseudonymisierten ICD-/ATC-Falllisten.
 

@@ -416,7 +416,7 @@ Entwickler. Der Arzt muss:
 
 Die Entwickler sind nicht Meldeverpflichtete. **Sie werden jedoch** sicherheitsrelevante Defekte
 (z. B. SQL-Injection, Pfadtraversal) binnen 30 Tagen nach Bekanntwerden öffentlich im
-GitHub-Security-Advisory dokumentieren (Coordinated Disclosure). Kontakt: `security@um-bruch.org`
+GitHub-Security-Advisory dokumentieren (Coordinated Disclosure). Kontakt: `hallo@um-bruch.org`
 (einzurichten).
 
 ---
